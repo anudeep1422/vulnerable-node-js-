@@ -144,8 +144,8 @@ module.exports.userEdit = function (req, res) {
 module.exports.userEditSubmit = function (req, res) {
 	db.User.find({
 		where: {
-			'id': req.body.id
-		}		
+			'id': req.user.id
+		}
 	}).then(user =>{
 		if(req.body.password.length>0){
 			if(req.body.password.length>0){
@@ -175,7 +175,7 @@ module.exports.userEditSubmit = function (req, res) {
 		user.save().then(function () {
 			req.flash('success',"Updated successfully")
 			res.render('app/useredit', {
-				userId: req.body.id,
+				userId: req.user.id,
 				userEmail: req.body.email,
 				userName: req.body.name,
 			})
